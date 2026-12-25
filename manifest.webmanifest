@@ -1,0 +1,19 @@
+{
+  "name": "RailPlay — fun for the journey",
+  "short_name": "RailPlay",
+  "description": "A little fun for the journey. Puzzles for grown-ups and kids.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ee",
+  "theme_color": "#f5f4ee",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
