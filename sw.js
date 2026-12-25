@@ -1,4 +1,4 @@
-const CACHE_NAME = "railplay-shell-v1";
+const CACHE_NAME = "railplay-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",

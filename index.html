@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f4ee" />
-    <meta name="description" content="A little fun for the journey. Pick a puzzle for grown-ups or kids and enjoy the ride." />
+    <meta name="description" content="A little fun for the journey. Puzzles for grown-ups and kids, ready for train rides." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>RailPlay — fun for the journey</title>
@@ -33,30 +33,32 @@
 
       <section class="welcome" aria-labelledby="welcome-title">
         <div class="welcome-copy">
-          <p class="eyebrow" id="welcome-eyebrow">YOUR JOURNEY, A LITTLE BRIGHTER</p>
-          <h1 id="welcome-title">Make the miles<br /><span>more playful.</span></h1>
-          <p class="welcome-description" id="welcome-description">A pocketful of puzzles for the whole family. Settle in, look out the window, and enjoy the ride.</p>
+          <p class="eyebrow" id="welcome-eyebrow">ALL ABOARD FOR PLAY</p>
+          <h1 id="welcome-title">Turn train time<br /><span>into play time.</span></h1>
+          <p class="welcome-description" id="welcome-description">Quick brain-teasers for grown-ups, big-hearted games for kids, and a happier ride for everyone.</p>
           <div class="journey-note">
             <span class="journey-dot" aria-hidden="true"></span>
-            <span id="journey-note">Made for little moments between stations</span>
+            <span id="journey-note">OFFLINE READY · NO ADS · NO LOGIN</span>
           </div>
         </div>
-        <div class="window-scene" aria-hidden="true">
-          <div class="sun"></div>
-          <div class="cloud cloud-one"></div>
-          <div class="cloud cloud-two"></div>
-          <div class="hill hill-back"></div>
-          <div class="hill hill-front"></div>
-          <div class="track-line"></div>
-          <div class="scene-caption" id="scene-caption">NEXT STOP: FUN</div>
+        <div class="hero-game-preview" aria-hidden="true">
+          <span class="hero-sparkle sparkle-one">✦</span>
+          <span class="hero-sparkle sparkle-two">✦</span>
+          <div class="hero-board-label"><span id="hero-game-label">SLIDE PUZZLE</span><span>3 × 3</span></div>
+          <div class="hero-number-board">
+            <span class="number-tile tile-coral">1</span><span class="number-tile tile-yellow">2</span><span class="number-tile tile-mint">3</span>
+            <span class="number-tile tile-blue">4</span><span class="number-tile tile-purple">5</span><span class="number-tile tile-coral">6</span>
+            <span class="number-tile tile-yellow">7</span><span class="number-tile tile-mint">8</span><span class="number-tile tile-empty"></span>
+          </div>
+          <div class="hero-star">★ <span id="hero-star-label">READY, SET, PLAY!</span></div>
         </div>
       </section>
 
       <section class="play-section" aria-labelledby="play-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow" id="choose-eyebrow">PICK YOUR CREW</p>
-            <h2 id="play-title">Who’s playing?</h2>
+            <p class="eyebrow" id="choose-eyebrow">PICK YOUR PLAY STYLE</p>
+            <h2 id="play-title">Choose your kind of fun</h2>
           </div>
           <div class="stars-pill" aria-label="Total stars">
             <span class="star-symbol" aria-hidden="true">★</span>
@@ -68,43 +70,76 @@
         <div class="game-cards">
           <article class="game-card adults-card">
             <div class="card-topline">
-              <span class="card-illustration adults-illustration" aria-hidden="true">
-                <svg viewBox="0 0 72 72" fill="none"><rect x="12" y="14" width="48" height="44" rx="12" fill="#D8E9E1"/><path d="M23 27.5h26v24H23z" fill="#FFFDF8" stroke="#315E4F" stroke-width="2.5"/><path d="M31.5 27.5v24M40.5 27.5v24M23 35.5h26M23 43.5h26" stroke="#315E4F" stroke-width="2"/><circle cx="27.5" cy="32" r="1.4" fill="#315E4F"/><circle cx="36" cy="40" r="1.4" fill="#315E4F"/><circle cx="44.5" cy="48" r="1.4" fill="#315E4F"/><path d="m18 16 4-4m32 0 4 4" stroke="#315E4F" stroke-width="2.5" stroke-linecap="round"/></svg>
-              </span>
               <span class="age-tag" id="adult-tag">FOR GROWN-UPS</span>
+              <span class="card-emoji" aria-hidden="true">🧩</span>
             </div>
             <h3 id="adult-title">Adults</h3>
-            <p id="adult-description">A satisfying little brain-break, at your own pace.</p>
+            <p id="adult-description">Sudoku and number slides for a satisfying brain-break.</p>
+            <div class="mini-game-preview adult-preview" aria-hidden="true">
+              <div class="tiny-sudoku"><span>1</span><span></span><span>3</span><span>4</span><span>3</span><span>4</span><span>1</span><span></span><span>2</span><span></span><span>4</span><span>3</span><span>4</span><span>3</span><span></span><span>1</span></div>
+              <div class="tiny-slide"><span>2</span><span>3</span><span>6</span><span>1</span><span class="slide-blank"></span><span>5</span><span>4</span><span>7</span><span>8</span></div>
+              <div class="mini-game-labels"><span id="adult-sample-one">Sudoku</span><span id="adult-sample-two">Slide puzzle</span></div>
+            </div>
             <div class="card-footer">
-              <span class="coming-label"><span class="coming-dot"></span><span id="adult-coming">Puzzles arriving soon</span></span>
-              <button class="round-arrow" type="button" data-game="adults" aria-label="Explore adult puzzles"><span aria-hidden="true">↗</span></button>
+              <span class="coming-label"><span class="coming-dot"></span><span id="adult-note">A quick brain-break</span></span>
+              <button class="round-arrow" type="button" data-jump="sample-games" aria-label="See adult game samples"><span aria-hidden="true">↓</span></button>
             </div>
           </article>
 
           <article class="game-card kids-card">
             <div class="card-topline">
-              <span class="card-illustration kids-illustration" aria-hidden="true">
-                <svg viewBox="0 0 72 72" fill="none"><rect x="12" y="14" width="48" height="44" rx="12" fill="#F8E4B9"/><path d="M24 43c0-7 5-12 12-12s12 5 12 12v6H24v-6Z" fill="#EF9A59"/><path d="M27 31c0-7 4-11 9-11s9 4 9 11" stroke="#8E533A" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="39" r="1.5" fill="#523A32"/><circle cx="40" cy="39" r="1.5" fill="#523A32"/><path d="M33 44c2 2 4 2 6 0" stroke="#523A32" stroke-width="1.8" stroke-linecap="round"/><path d="m19 22 2 2m30-2-2 2M19 49l2-2m30 2-2-2" stroke="#D28A34" stroke-width="2.5" stroke-linecap="round"/></svg>
-              </span>
               <span class="age-tag kids-age-tag" id="kids-tag">AGES 4–8</span>
+              <span class="card-emoji" aria-hidden="true">🌟</span>
             </div>
             <h3 id="kids-title">Kids</h3>
-            <p id="kids-description">Big, cheerful games made for curious little travelers.</p>
+            <p id="kids-description">Count, tap, match, and explore letters together.</p>
+            <div class="mini-game-preview kids-preview" aria-hidden="true">
+              <div class="mini-fruits">🍎 🍎 🍎</div>
+              <div class="mini-letter-card"><strong id="sample-letter">A</strong><span id="sample-word">Apple</span><span class="mini-apple" id="sample-fruit" aria-hidden="true">🍎</span></div>
+              <div class="mini-game-labels"><span id="kids-sample-one">Count & Tap</span><span id="kids-sample-two">Letter & Picture</span></div>
+            </div>
             <div class="card-footer">
-              <span class="coming-label"><span class="coming-dot"></span><span id="kids-coming">Puzzles arriving soon</span></span>
-              <button class="round-arrow" type="button" data-game="kids" aria-label="Explore kids puzzles"><span aria-hidden="true">↗</span></button>
+              <span class="coming-label"><span class="coming-dot"></span><span id="kids-note">Big, joyful little games</span></span>
+              <button class="round-arrow kids-arrow" type="button" data-jump="count-challenge" aria-label="Try a kids game sample"><span aria-hidden="true">↓</span></button>
             </div>
           </article>
         </div>
       </section>
 
+      <section class="sample-section" id="sample-games" aria-labelledby="sample-heading">
+        <div class="sample-heading">
+          <div>
+            <p class="eyebrow" id="sample-eyebrow">TRY A QUICK ROUND</p>
+            <h2 id="sample-heading">Count & Tap</h2>
+          </div>
+          <span class="no-timer-pill"><span aria-hidden="true">☼</span><span id="no-timer-label">No timer, just fun</span></span>
+        </div>
+        <div class="challenge-card" id="count-challenge">
+          <div class="challenge-copy">
+            <p class="challenge-kicker" id="challenge-kicker">LITTLE TRAVELER CHALLENGE</p>
+            <h3 id="count-question">How many apples can you spot?</h3>
+            <p class="count-hint" id="count-hint">Tap the number that matches.</p>
+            <div class="fruit-row" id="fruit-row" role="img" aria-label="Five apples">
+              <span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span>
+            </div>
+            <p class="count-feedback" id="count-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="answer-panel">
+            <p class="answer-label" id="answer-label">Pick your answer</p>
+            <div class="answer-buttons">
+              <button class="answer-button" type="button" data-answer="4" aria-label="4">4</button>
+              <button class="answer-button" type="button" data-answer="5" aria-label="5">5</button>
+              <button class="answer-button" type="button" data-answer="6" aria-label="6">6</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer class="footer-note">
         <span class="footer-train" aria-hidden="true">✳</span>
-        <span id="footer-copy">No rush. No rush-hour scores. Just play.</span>
+        <span id="footer-copy">No ads. No accounts. Just play.</span>
       </footer>
     </main>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <dialog class="language-dialog" id="language-dialog" aria-labelledby="language-title">
       <div class="dialog-sparkle" aria-hidden="true">✳</div>
