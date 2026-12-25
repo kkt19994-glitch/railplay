@@ -119,6 +119,21 @@ button { color: inherit; }
 .fruit-row span:nth-child(3n) { animation-delay: .44s; }
 @keyframes bob { 50% { transform: translateY(-3px) rotate(2deg); } }
 .count-feedback { min-height: 19px; margin: 10px 0 0; color: #326747; font-size: 12px; font-weight: 850; }
+.replay-button { margin-top: 7px; padding: 7px 12px; border: 1px solid #c9dfca; border-radius: 12px; color: #315e4f; background: #f9fff8; font-size: 11px; font-weight: 850; cursor: pointer; }
+.replay-button[hidden] { display: none; }
+.slide-sample-section { margin-top: 23px; }
+.slide-card { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 24px; padding: 23px 25px; border: 1px solid #d4e3df; border-radius: 24px; background: linear-gradient(125deg, #e4f2ff, #e4f4e1); }
+.slide-copy h3 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+.slide-feedback { min-height: 19px; margin: 10px 0 0; color: #326747; font-size: 12px; font-weight: 850; }
+.slide-controls { display: flex; align-items: center; gap: 12px; margin-top: 11px; }
+.move-count { color: #64776b; font-size: 11px; font-weight: 800; }
+.shuffle-button { padding: 9px 13px; border: 1px solid #b8d4c2; border-radius: 12px; color: #fff; background: #315e4f; font-size: 11px; font-weight: 850; cursor: pointer; }
+.slide-board { display: grid; width: min(100%, 220px); aspect-ratio: 1; grid-template-columns: repeat(3, 1fr); gap: 7px; justify-self: center; padding: 9px; border: 1px solid #b4d1c1; border-radius: 20px; background: #d4e6db; box-shadow: inset 0 -4px #bfd6c7; }
+.slide-tile, .slide-empty { display: grid; min-width: 0; place-items: center; border: 0; border-radius: 12px; color: #29473a; background: #fffef7; box-shadow: 0 3px 0 #c9d9c8; font-size: 22px; font-weight: 900; }
+.slide-tile { cursor: pointer; transition: transform 130ms ease, background 130ms ease; }
+.slide-tile:hover:not(:disabled) { transform: translateY(-2px); background: #fff1bf; }
+.slide-tile:disabled { opacity: .7; cursor: default; }
+.slide-empty { border: 2px dashed #95b8a2; background: #c6e0cd; box-shadow: none; }
 .answer-panel { padding: 14px; border: 1px solid #f2d6bc; border-radius: 18px; background: #fffaf2; }
 .answer-label { margin: 0 0 10px; color: #7a6a5b; font-size: 10px; font-weight: 800; text-align: center; }
 .answer-buttons { display: flex; justify-content: center; gap: 8px; }
@@ -170,6 +185,9 @@ html[lang="hi"] .eyebrow { letter-spacing: .4px; }
   .mini-game-preview { min-height: 76px; }
   .sample-section { margin-top: 27px; }
   .challenge-card { grid-template-columns: 1fr; gap: 15px; padding: 18px; }
+  .slide-card { grid-template-columns: 1fr; gap: 17px; padding: 18px; }
+  .slide-board { width: min(100%, 230px); }
+  .slide-controls { justify-content: space-between; }
   .answer-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; }
   .answer-label { margin: 0; text-align: left; }
   .answer-button { width: 39px; height: 40px; }

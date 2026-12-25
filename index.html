@@ -82,7 +82,7 @@
             </div>
             <div class="card-footer">
               <span class="coming-label"><span class="coming-dot"></span><span id="adult-note">A quick brain-break</span></span>
-              <button class="round-arrow" type="button" data-jump="sample-games" aria-label="See adult game samples"><span aria-hidden="true">↓</span></button>
+              <button class="round-arrow" type="button" data-jump="slide-challenge" aria-label="Try the number slide sample"><span aria-hidden="true">↓</span></button>
             </div>
           </article>
 
@@ -123,15 +123,39 @@
               <span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span>
             </div>
             <p class="count-feedback" id="count-feedback" role="status" aria-live="polite"></p>
+            <button class="replay-button" id="count-replay" type="button" hidden>Play again</button>
           </div>
           <div class="answer-panel">
             <p class="answer-label" id="answer-label">Pick your answer</p>
             <div class="answer-buttons">
-              <button class="answer-button" type="button" data-answer="4" aria-label="4">4</button>
-              <button class="answer-button" type="button" data-answer="5" aria-label="5">5</button>
-              <button class="answer-button" type="button" data-answer="6" aria-label="6">6</button>
+              <button class="answer-button" type="button" data-answer="4">4</button>
+              <button class="answer-button" type="button" data-answer="5">5</button>
+              <button class="answer-button" type="button" data-answer="6">6</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="sample-section slide-sample-section" id="slide-challenge" aria-labelledby="slide-heading">
+        <div class="sample-heading">
+          <div>
+            <p class="eyebrow" id="slide-eyebrow">ADULT QUICK PLAY</p>
+            <h2 id="slide-heading">Number Slide</h2>
+          </div>
+          <span class="no-timer-pill"><span aria-hidden="true">↔</span><span id="slide-mode-label">A 3 × 3 mini puzzle</span></span>
+        </div>
+        <div class="slide-card">
+          <div class="slide-copy">
+            <p class="challenge-kicker" id="slide-kicker">SLIDE THE TILES</p>
+            <h3 id="slide-title">Put the numbers in order</h3>
+            <p class="count-hint" id="slide-instruction">Tap a tile next to the empty space to move it.</p>
+            <p class="slide-feedback" id="slide-feedback" role="status" aria-live="polite"></p>
+            <div class="slide-controls">
+              <span class="move-count" id="slide-moves" role="status">Moves: 0</span>
+              <button class="shuffle-button" id="slide-shuffle" type="button">New puzzle</button>
+            </div>
+          </div>
+          <div class="slide-board" id="slide-board" role="group" aria-label="Number slide puzzle"></div>
         </div>
       </section>
 

@@ -16,8 +16,8 @@ const translations = {
     heroStar: "READY, SET, PLAY!",
     choose: "PICK YOUR PLAY STYLE",
     who: "Choose your kind of fun",
-    stars: "stars",
-    starsAria: "Total stars",
+    starOne: "star",
+    starMany: "stars",
     homeLabel: "RailPlay home",
     adultTag: "FOR GROWN-UPS",
     adults: "Adults",
@@ -25,7 +25,7 @@ const translations = {
     adultSampleOne: "Sudoku",
     adultSampleTwo: "Slide puzzle",
     adultNote: "A quick brain-break",
-    adultButton: "Try the sample challenge",
+    adultButton: "Try the number slide sample",
     kidsTag: "AGES 4–8",
     kids: "Kids",
     kidsDescription: "Count, tap, match, and explore letters together.",
@@ -45,7 +45,20 @@ const translations = {
     answerLabel: "Pick your answer",
     tryAgain: "Try again",
     earnedStar: "Great job! You earned a star!",
-    alreadySolved: "Nicely done! This sample is complete.",
+    correctAgain: "Spot on! Play another round.",
+    replay: "Play again",
+    slideEyebrow: "ADULT QUICK PLAY",
+    slideHeading: "Number Slide",
+    slideMode: "A 3 × 3 mini puzzle",
+    slideKicker: "SLIDE THE TILES",
+    slideTitle: "Put the numbers in order",
+    slideInstruction: "Tap a tile next to the empty space to move it.",
+    slideMoves: "Moves",
+    slideNew: "New puzzle",
+    slideSolved: "Solved! Nice work.",
+    slideSolvedAgain: "Puzzle solved. Try another scramble!",
+    slideTile: "Tile",
+    slideBoardLabel: "Number slide puzzle",
     footer: "No ads. No accounts. Just play.",
     languageEyebrow: "LET’S GET STARTED",
     languageTitle: "Choose your language",
@@ -68,8 +81,8 @@ const translations = {
     heroStar: "तैयार? चलो खेलें!",
     choose: "अपना खेल चुनें",
     who: "किस तरह का मज़ा चाहिए?",
-    stars: "सितारे",
-    starsAria: "कुल सितारे",
+    starOne: "सितारा",
+    starMany: "सितारे",
     homeLabel: "रेलप्ले का मुख्य पृष्ठ",
     adultTag: "बड़ों के लिए",
     adults: "बड़े",
@@ -77,7 +90,7 @@ const translations = {
     adultSampleOne: "सुडोकू",
     adultSampleTwo: "नंबर स्लाइड",
     adultNote: "दिमाग़ी कसरत का छोटा ब्रेक",
-    adultButton: "खेल का छोटा नमूना आज़माएँ",
+    adultButton: "नंबर स्लाइड का नमूना खेलें",
     kidsTag: "उम्र ४–८ साल",
     kids: "बच्चे",
     kidsDescription: "गिनें, टैप करें और अक्षरों को तस्वीरों से जोड़ें।",
@@ -97,7 +110,20 @@ const translations = {
     answerLabel: "अपना जवाब चुनें",
     tryAgain: "फिर से कोशिश करें",
     earnedStar: "शाबाश! आपने एक सितारा जीता!",
-    alreadySolved: "बहुत बढ़िया! आपने यह नमूना पूरा कर लिया।",
+    correctAgain: "बिल्कुल सही! एक और बार खेलें।",
+    replay: "फिर से खेलें",
+    slideEyebrow: "बड़ों का छोटा खेल",
+    slideHeading: "नंबर स्लाइड",
+    slideMode: "३ × ३ की छोटी पहेली",
+    slideKicker: "खानों को सरकाएँ",
+    slideTitle: "अंकों को सही क्रम में लगाएँ",
+    slideInstruction: "खाली जगह के पास वाले खाने को सरकाने के लिए टैप करें।",
+    slideMoves: "चालें",
+    slideNew: "नई पहेली",
+    slideSolved: "हल हो गई! बहुत बढ़िया।",
+    slideSolvedAgain: "पहेली हल हो गई। एक और बार खेलें!",
+    slideTile: "टाइल",
+    slideBoardLabel: "नंबर स्लाइड पहेली",
     footer: "न विज्ञापन। न खाते। बस खेलें।",
     languageEyebrow: "चलिए शुरू करें",
     languageTitle: "अपनी भाषा चुनें",
@@ -108,29 +134,160 @@ const translations = {
 const languageKey = "railplay-language";
 const soundKey = "railplay-sound";
 const starsKey = "railplay-stars";
-const sampleKey = "railplay-count-sample";
+const countRewardKey = "railplay-count-sample";
+const slideRewardKey = "railplay-slide-sample";
 const languageToggle = document.querySelector("#language-toggle");
 const soundToggle = document.querySelector("#sound-toggle");
 const soundState = document.querySelector("#sound-state");
 const languageDialog = document.querySelector("#language-dialog");
 const starCount = document.querySelector("#star-count");
 const countFeedback = document.querySelector("#count-feedback");
+const countReplay = document.querySelector("#count-replay");
+const slideBoardElement = document.querySelector("#slide-board");
 let currentLanguage = localStorage.getItem(languageKey);
 let soundEnabled = localStorage.getItem(soundKey) !== "false";
-let sampleSolved = localStorage.getItem(sampleKey) === "true";
-let sampleState = sampleSolved ? "done" : "idle";
+let countRoundComplete = false;
+let countState = "idle";
+let slideBoard = [];
+let slideMoves = 0;
+let slideRoundComplete = false;
+let slideState = "idle";
+let audioContext;
 
 function setText(id, value) {
   const element = document.getElementById(id);
   if (element) element.textContent = value;
 }
 
+function readStars() {
+  const storedStars = Number.parseInt(localStorage.getItem(starsKey) || "0", 10);
+  return Number.isFinite(storedStars) ? Math.max(0, storedStars) : 0;
+}
+
+function updateStarCount() {
+  const total = readStars();
+  const text = translations[currentLanguage || "en"];
+  const label = total === 1 ? text.starOne : text.starMany;
+  starCount.textContent = String(total);
+  setText("stars-label", label);
+  document.querySelector(".stars-pill").setAttribute("aria-label", `${total} ${label}`);
+}
+
+function awardStar(rewardKey) {
+  if (localStorage.getItem(rewardKey) === "true") return false;
+  localStorage.setItem(rewardKey, "true");
+  localStorage.setItem(starsKey, String(readStars() + 1));
+  updateStarCount();
+  const starsPill = document.querySelector(".stars-pill");
+  starsPill.classList.add("star-pop");
+  setTimeout(() => starsPill.classList.remove("star-pop"), 500);
+  return true;
+}
+
+function playFeedbackSound(effect) {
+  if (!soundEnabled) return;
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextType) return;
+
+  try {
+    audioContext ||= new AudioContextType();
+    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+    const notes = effect === "correct" ? [659, 880] : effect === "wrong" ? [220] : [392];
+    notes.forEach((frequency, index) => {
+      const startTime = audioContext.currentTime + index * 0.09;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(effect === "move" ? 0.045 : 0.085, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.16);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + 0.17);
+    });
+  } catch {
+    // Sound is optional; gameplay continues if the browser blocks audio.
+  }
+}
+
 function renderCountFeedback() {
   const text = translations[currentLanguage || "en"];
-  countFeedback.textContent = sampleState === "wrong" ? text.tryAgain : sampleState === "solved" ? text.earnedStar : sampleState === "done" ? text.alreadySolved : "";
+  const message = countState === "wrong" ? text.tryAgain : countState === "earned" ? text.earnedStar : countState === "replay" ? text.correctAgain : "";
+  countFeedback.textContent = message;
+  countReplay.hidden = !countRoundComplete;
   document.querySelectorAll(".answer-button").forEach((button) => {
-    button.disabled = sampleSolved;
+    button.disabled = countRoundComplete;
   });
+}
+
+function slideIsSolved() {
+  return slideBoard.every((tile, index) => tile === (index === 8 ? 0 : index + 1));
+}
+
+function renderSlideBoard() {
+  const text = translations[currentLanguage || "en"];
+  slideBoardElement.replaceChildren();
+  slideBoardElement.setAttribute("aria-label", text.slideBoardLabel);
+  slideBoard.forEach((tile, position) => {
+    if (tile === 0) {
+      const empty = document.createElement("span");
+      empty.className = "slide-empty";
+      empty.setAttribute("aria-hidden", "true");
+      slideBoardElement.append(empty);
+      return;
+    }
+    const button = document.createElement("button");
+    button.className = "slide-tile";
+    button.type = "button";
+    button.textContent = String(tile);
+    button.setAttribute("aria-label", `${text.slideTile} ${tile}`);
+    button.disabled = slideRoundComplete;
+    button.addEventListener("click", () => moveSlideTile(position));
+    slideBoardElement.append(button);
+  });
+  setText("slide-moves", `${text.slideMoves}: ${slideMoves}`);
+  const feedback = slideState === "earned" ? text.earnedStar : slideState === "solved" ? text.slideSolvedAgain : "";
+  setText("slide-feedback", feedback);
+}
+
+function shuffleSlideBoard() {
+  slideBoard = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+  let previousBlank = -1;
+  for (let step = 0; step < 48; step += 1) {
+    const blank = slideBoard.indexOf(0);
+    const row = Math.floor(blank / 3);
+    const column = blank % 3;
+    const choices = [blank - 3, blank + 3, column > 0 ? blank - 1 : -1, column < 2 ? blank + 1 : -1]
+      .filter((position) => position >= 0 && position < 9 && position !== previousBlank);
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    [slideBoard[blank], slideBoard[next]] = [slideBoard[next], slideBoard[blank]];
+    previousBlank = blank;
+  }
+  if (slideIsSolved()) return shuffleSlideBoard();
+  slideMoves = 0;
+  slideRoundComplete = false;
+  slideState = "idle";
+  renderSlideBoard();
+}
+
+function moveSlideTile(position) {
+  if (slideRoundComplete) return;
+  const blank = slideBoard.indexOf(0);
+  const sameRow = Math.floor(position / 3) === Math.floor(blank / 3);
+  const sameColumn = position % 3 === blank % 3;
+  if (!((sameRow && Math.abs(position - blank) === 1) || (sameColumn && Math.abs(position - blank) === 3))) return;
+
+  [slideBoard[position], slideBoard[blank]] = [slideBoard[blank], slideBoard[position]];
+  slideMoves += 1;
+  playFeedbackSound("move");
+  if (slideIsSolved()) {
+    slideRoundComplete = true;
+    slideState = awardStar(slideRewardKey) ? "earned" : "solved";
+    playFeedbackSound("correct");
+  }
+  renderSlideBoard();
 }
 
 function applyLanguage(language) {
@@ -149,8 +306,6 @@ function applyLanguage(language) {
   setText("hero-star-label", text.heroStar);
   setText("choose-eyebrow", text.choose);
   setText("play-title", text.who);
-  setText("stars-label", text.stars);
-  document.querySelector(".stars-pill").setAttribute("aria-label", text.starsAria);
   document.querySelector(".brand").setAttribute("aria-label", text.homeLabel);
   setText("adult-tag", text.adultTag);
   setText("adult-title", text.adults);
@@ -165,8 +320,9 @@ function applyLanguage(language) {
   setText("kids-sample-two", text.kidsSampleTwo);
   setText("sample-letter", text.sampleLetter);
   setText("sample-word", text.sampleWord);
-  document.querySelector("#sample-fruit").classList.toggle("pomegranate", language === "hi");
-  document.querySelector("#sample-fruit").textContent = language === "hi" ? "" : "🍎";
+  const sampleFruit = document.querySelector("#sample-fruit");
+  sampleFruit.classList.toggle("pomegranate", language === "hi");
+  sampleFruit.textContent = language === "hi" ? "" : "🍎";
   setText("kids-note", text.kidsNote);
   setText("sample-eyebrow", text.sampleEyebrow);
   setText("sample-heading", text.sampleTitle);
@@ -175,7 +331,15 @@ function applyLanguage(language) {
   setText("count-question", text.countQuestion);
   setText("count-hint", text.countHint);
   setText("answer-label", text.answerLabel);
+  setText("count-replay", text.replay);
   document.querySelector("#fruit-row").setAttribute("aria-label", text.fruitLabel);
+  setText("slide-eyebrow", text.slideEyebrow);
+  setText("slide-heading", text.slideHeading);
+  setText("slide-mode-label", text.slideMode);
+  setText("slide-kicker", text.slideKicker);
+  setText("slide-title", text.slideTitle);
+  setText("slide-instruction", text.slideInstruction);
+  setText("slide-shuffle", text.slideNew);
   setText("footer-copy", text.footer);
   setText("language-eyebrow", text.languageEyebrow);
   setText("language-title", text.languageTitle);
@@ -183,10 +347,12 @@ function applyLanguage(language) {
   languageToggle.textContent = language === "en" ? "हिंदी" : "English";
   languageToggle.setAttribute("aria-label", text.changeLanguage);
   languageToggle.title = text.changeLanguage;
-  document.querySelector('[data-jump="sample-games"]').setAttribute("aria-label", text.adultButton);
+  document.querySelector('[data-jump="slide-challenge"]').setAttribute("aria-label", text.adultButton);
   document.querySelector('[data-jump="count-challenge"]').setAttribute("aria-label", text.kidsButton);
   updateSoundControl();
+  updateStarCount();
   renderCountFeedback();
+  renderSlideBoard();
 }
 
 function updateSoundControl() {
@@ -198,30 +364,23 @@ function updateSoundControl() {
   soundToggle.setAttribute("aria-pressed", String(soundEnabled));
 }
 
-function readStars() {
-  const storedStars = Number.parseInt(localStorage.getItem(starsKey) || "0", 10);
-  return Number.isFinite(storedStars) ? Math.max(0, storedStars) : 0;
-}
-
 function chooseAnswer(event) {
-  if (sampleSolved) return;
+  if (countRoundComplete) return;
   const answer = Number(event.currentTarget.dataset.answer);
   if (answer !== 5) {
-    sampleState = "wrong";
+    countState = "wrong";
+    playFeedbackSound("wrong");
     renderCountFeedback();
-    event.currentTarget.classList.add("is-wrong");
-    setTimeout(() => event.currentTarget.classList.remove("is-wrong"), 450);
+    const answerButton = event.currentTarget;
+    answerButton.classList.add("is-wrong");
+    setTimeout(() => answerButton.classList.remove("is-wrong"), 450);
     return;
   }
 
-  sampleSolved = true;
-  sampleState = "solved";
-  localStorage.setItem(sampleKey, "true");
-  const totalStars = readStars() + 1;
-  localStorage.setItem(starsKey, String(totalStars));
-  starCount.textContent = String(totalStars);
-  document.querySelector(".stars-pill").classList.add("star-pop");
-  setTimeout(() => document.querySelector(".stars-pill").classList.remove("star-pop"), 500);
+  countRoundComplete = true;
+  const earned = awardStar(countRewardKey);
+  countState = earned ? "earned" : "replay";
+  playFeedbackSound("correct");
   renderCountFeedback();
 }
 
@@ -233,7 +392,6 @@ document.querySelectorAll(".language-option").forEach((button) => {
 });
 
 languageToggle.addEventListener("click", () => languageDialog.showModal());
-
 soundToggle.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   localStorage.setItem(soundKey, String(soundEnabled));
@@ -245,14 +403,20 @@ document.querySelectorAll("[data-jump]").forEach((button) => {
 });
 
 document.querySelectorAll(".answer-button").forEach((button) => button.addEventListener("click", chooseAnswer));
+countReplay.addEventListener("click", () => {
+  countRoundComplete = false;
+  countState = "idle";
+  renderCountFeedback();
+});
+document.querySelector("#slide-shuffle").addEventListener("click", shuffleSlideBoard);
 
-starCount.textContent = String(readStars());
 if (currentLanguage === "en" || currentLanguage === "hi") {
   applyLanguage(currentLanguage);
 } else {
   applyLanguage("en");
   languageDialog.showModal();
 }
+shuffleSlideBoard();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
