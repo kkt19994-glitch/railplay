@@ -60,13 +60,21 @@
             <p class="eyebrow" id="choose-eyebrow">PICK YOUR PLAY STYLE</p>
             <h2 id="play-title">Choose your kind of fun</h2>
           </div>
-          <div class="stars-pill" aria-label="Total stars">
-            <span class="star-symbol" aria-hidden="true">★</span>
-            <span id="star-count">0</span>
-            <span id="stars-label">stars</span>
+          <div class="progress-pills">
+            <div class="stars-pill" aria-label="0 stars">
+              <span class="star-symbol" aria-hidden="true">★</span>
+              <span id="star-count">0</span>
+              <span id="stars-label">stars</span>
+            </div>
+            <div class="coins-pill" aria-label="0 coins">
+              <span class="coin-symbol" aria-hidden="true">🪙</span>
+              <span id="coin-count">0</span>
+              <span id="coin-label">coins</span>
+            </div>
           </div>
         </div>
 
+        <p class="coin-rule" id="coin-rule"><span aria-hidden="true">🪙</span><span>Clear every 5th level to earn 10 coins.</span></p>
         <div class="game-cards">
           <article class="game-card adults-card">
             <div class="card-topline">
@@ -112,7 +120,11 @@
             <p class="eyebrow" id="sample-eyebrow">TRY A QUICK ROUND</p>
             <h2 id="sample-heading">Count & Tap</h2>
           </div>
-          <span class="no-timer-pill"><span aria-hidden="true">☼</span><span id="no-timer-label">No timer, just fun</span></span>
+          <div class="game-badges">
+            <span class="no-timer-pill"><span aria-hidden="true">☼</span><span id="no-timer-label">No timer, just fun</span></span>
+            <span class="level-pill" id="count-level-label">LEVEL 1</span>
+            <span class="game-coins-pill" id="count-game-coins-pill" aria-label="0 coins"><span aria-hidden="true">🪙</span><span id="count-game-coins">0</span></span>
+          </div>
         </div>
         <div class="challenge-card" id="count-challenge">
           <div class="challenge-copy">
@@ -123,7 +135,7 @@
               <span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span>
             </div>
             <p class="count-feedback" id="count-feedback" role="status" aria-live="polite"></p>
-            <button class="replay-button" id="count-replay" type="button" hidden>Play again</button>
+            <button class="replay-button" id="count-next" type="button" hidden>Next level</button>
           </div>
           <div class="answer-panel">
             <p class="answer-label" id="answer-label">Pick your answer</p>
@@ -142,7 +154,11 @@
             <p class="eyebrow" id="slide-eyebrow">ADULT QUICK PLAY</p>
             <h2 id="slide-heading">Number Slide</h2>
           </div>
-          <span class="no-timer-pill"><span aria-hidden="true">↔</span><span id="slide-mode-label">A 3 × 3 mini puzzle</span></span>
+          <div class="game-badges">
+            <span class="no-timer-pill"><span aria-hidden="true">↔</span><span id="slide-mode-label">A 3 × 3 mini puzzle</span></span>
+            <span class="level-pill" id="slide-level-label">LEVEL 1</span>
+            <span class="game-coins-pill" id="slide-game-coins-pill" aria-label="0 coins"><span aria-hidden="true">🪙</span><span id="slide-game-coins">0</span></span>
+          </div>
         </div>
         <div class="slide-card">
           <div class="slide-copy">
@@ -153,6 +169,7 @@
             <div class="slide-controls">
               <span class="move-count" id="slide-moves" role="status">Moves: 0</span>
               <button class="shuffle-button" id="slide-shuffle" type="button">New puzzle</button>
+              <button class="next-level-button" id="slide-next" type="button" hidden>Next level</button>
             </div>
           </div>
           <div class="slide-board" id="slide-board" role="group" aria-label="Number slide puzzle"></div>

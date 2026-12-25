@@ -18,6 +18,13 @@ const translations = {
     who: "Choose your kind of fun",
     starOne: "star",
     starMany: "stars",
+    coinOne: "coin",
+    coinMany: "coins",
+    coinRule: "Clear every 5th level to earn 10 coins.",
+    levelLabel: "LEVEL {level}",
+    levelComplete: "Level {level} complete!",
+    nextReady: "Your next level is ready.",
+    coinsEarned: "+{coins} coins!",
     homeLabel: "RailPlay home",
     adultTag: "FOR GROWN-UPS",
     adults: "Adults",
@@ -39,14 +46,13 @@ const translations = {
     sampleTitle: "Count & Tap",
     noTimer: "No timer, just fun",
     challengeKicker: "LITTLE TRAVELER CHALLENGE",
-    countQuestion: "How many apples can you spot?",
     countHint: "Tap the number that matches.",
-    fruitLabel: "Five apples",
+    fruitSummary: "{count} {name} and {decoys} other items",
     answerLabel: "Pick your answer",
     tryAgain: "Try again",
-    earnedStar: "Great job! You earned a star!",
-    correctAgain: "Spot on! Play another round.",
-    replay: "Play again",
+    earnedStar: "You earned a star!",
+    correctAgain: "Spot on!",
+    nextLevel: "Next level",
     slideEyebrow: "ADULT QUICK PLAY",
     slideHeading: "Number Slide",
     slideMode: "A 3 × 3 mini puzzle",
@@ -55,8 +61,8 @@ const translations = {
     slideInstruction: "Tap a tile next to the empty space to move it.",
     slideMoves: "Moves",
     slideNew: "New puzzle",
-    slideSolved: "Solved! Nice work.",
-    slideSolvedAgain: "Puzzle solved. Try another scramble!",
+    slideSolved: "Puzzle solved!",
+    slideInvalid: "That tile isn't next to the empty space.",
     slideTile: "Tile",
     slideBoardLabel: "Number slide puzzle",
     footer: "No ads. No accounts. Just play.",
@@ -83,6 +89,13 @@ const translations = {
     who: "किस तरह का मज़ा चाहिए?",
     starOne: "सितारा",
     starMany: "सितारे",
+    coinOne: "सिक्का",
+    coinMany: "सिक्के",
+    coinRule: "हर 5वें स्तर पर 10 सिक्के पाएँ।",
+    levelLabel: "स्तर {level}",
+    levelComplete: "स्तर {level} पूरा!",
+    nextReady: "अगला स्तर तैयार है।",
+    coinsEarned: "+{coins} सिक्के!",
     homeLabel: "रेलप्ले का मुख्य पृष्ठ",
     adultTag: "बड़ों के लिए",
     adults: "बड़े",
@@ -104,14 +117,13 @@ const translations = {
     sampleTitle: "गिनो और टैप करो",
     noTimer: "कोई टाइमर नहीं, बस मज़ा",
     challengeKicker: "नन्हे यात्री की चुनौती",
-    countQuestion: "आपको कितने सेब दिख रहे हैं?",
     countHint: "सही संख्या पर टैप करें।",
-    fruitLabel: "पाँच सेब",
+    fruitSummary: "{count} {name} और {decoys} दूसरी चीज़ें",
     answerLabel: "अपना जवाब चुनें",
     tryAgain: "फिर से कोशिश करें",
-    earnedStar: "शाबाश! आपने एक सितारा जीता!",
-    correctAgain: "बिल्कुल सही! एक और बार खेलें।",
-    replay: "फिर से खेलें",
+    earnedStar: "आपने एक सितारा जीता!",
+    correctAgain: "बिल्कुल सही!",
+    nextLevel: "अगला स्तर",
     slideEyebrow: "बड़ों का छोटा खेल",
     slideHeading: "नंबर स्लाइड",
     slideMode: "३ × ३ की छोटी पहेली",
@@ -120,8 +132,8 @@ const translations = {
     slideInstruction: "खाली जगह के पास वाले खाने को सरकाने के लिए टैप करें।",
     slideMoves: "चालें",
     slideNew: "नई पहेली",
-    slideSolved: "हल हो गई! बहुत बढ़िया।",
-    slideSolvedAgain: "पहेली हल हो गई। एक और बार खेलें!",
+    slideSolved: "पहेली हल हो गई!",
+    slideInvalid: "यह टाइल खाली जगह के पास नहीं है।",
     slideTile: "टाइल",
     slideBoardLabel: "नंबर स्लाइड पहेली",
     footer: "न विज्ञापन। न खाते। बस खेलें।",
@@ -131,28 +143,73 @@ const translations = {
   }
 };
 
+const countThemes = [
+  {
+    emoji: "🍎", distractors: ["🍐", "🍒"],
+    name: { en: "apples", hi: "सेब" },
+    question: { en: "How many apples can you spot?", hi: "आपको कितने सेब दिख रहे हैं?" }
+  },
+  {
+    emoji: "🍊", distractors: ["🍋", "🍇"],
+    name: { en: "oranges", hi: "संतरे" },
+    question: { en: "How many oranges can you spot?", hi: "आपको कितने संतरे दिख रहे हैं?" }
+  },
+  {
+    emoji: "⭐", distractors: ["🌙", "☁️"],
+    name: { en: "stars", hi: "तारे" },
+    question: { en: "How many stars can you spot?", hi: "आपको कितने तारे दिख रहे हैं?" }
+  },
+  {
+    emoji: "🐟", distractors: ["🦀", "🐙"],
+    name: { en: "fish", hi: "मछलियाँ" },
+    question: { en: "How many fish can you spot?", hi: "आपको कितनी मछलियाँ दिख रही हैं?" }
+  }
+];
+
 const languageKey = "railplay-language";
 const soundKey = "railplay-sound";
 const starsKey = "railplay-stars";
-const countRewardKey = "railplay-count-sample";
-const slideRewardKey = "railplay-slide-sample";
+const coinsKey = "railplay-coins";
+const countStarKey = "railplay-count-sample";
+const slideStarKey = "railplay-slide-sample";
+const countLevelKey = "railplay-count-level";
+const slideLevelKey = "railplay-slide-level";
 const languageToggle = document.querySelector("#language-toggle");
 const soundToggle = document.querySelector("#sound-toggle");
 const soundState = document.querySelector("#sound-state");
 const languageDialog = document.querySelector("#language-dialog");
 const starCount = document.querySelector("#star-count");
+const coinCount = document.querySelector("#coin-count");
 const countFeedback = document.querySelector("#count-feedback");
-const countReplay = document.querySelector("#count-replay");
+const countNext = document.querySelector("#count-next");
+const countRow = document.querySelector("#fruit-row");
+const countButtons = [...document.querySelectorAll(".answer-button")];
 const slideBoardElement = document.querySelector("#slide-board");
+const slideNext = document.querySelector("#slide-next");
 let currentLanguage = localStorage.getItem(languageKey);
 let soundEnabled = localStorage.getItem(soundKey) !== "false";
+let countLevel = readLevel(countLevelKey);
 let countRoundComplete = false;
 let countState = "idle";
+let countStarEarned = false;
+let countCoinsEarned = 0;
+let countTarget = 5;
+let countDecoys = 2;
+let countTheme = countThemes[0];
+let countItems = [];
+let slideLevel = readLevel(slideLevelKey);
 let slideBoard = [];
 let slideMoves = 0;
 let slideRoundComplete = false;
 let slideState = "idle";
+let slideStarEarned = false;
+let slideCoinsEarned = 0;
 let audioContext;
+
+function readLevel(key) {
+  const value = Number.parseInt(localStorage.getItem(key) || "1", 10);
+  return Number.isFinite(value) ? Math.max(1, value) : 1;
+}
 
 function setText(id, value) {
   const element = document.getElementById(id);
@@ -160,8 +217,13 @@ function setText(id, value) {
 }
 
 function readStars() {
-  const storedStars = Number.parseInt(localStorage.getItem(starsKey) || "0", 10);
-  return Number.isFinite(storedStars) ? Math.max(0, storedStars) : 0;
+  const value = Number.parseInt(localStorage.getItem(starsKey) || "0", 10);
+  return Number.isFinite(value) ? Math.max(0, value) : 0;
+}
+
+function readCoins() {
+  const value = Number.parseInt(localStorage.getItem(coinsKey) || "0", 10);
+  return Number.isFinite(value) ? Math.max(0, value) : 0;
 }
 
 function updateStarCount() {
@@ -171,6 +233,19 @@ function updateStarCount() {
   starCount.textContent = String(total);
   setText("stars-label", label);
   document.querySelector(".stars-pill").setAttribute("aria-label", `${total} ${label}`);
+}
+
+function updateCoinCount() {
+  const total = readCoins();
+  const text = translations[currentLanguage || "en"];
+  const label = total === 1 ? text.coinOne : text.coinMany;
+  coinCount.textContent = String(total);
+  setText("coin-label", label);
+  document.querySelector(".coins-pill").setAttribute("aria-label", `${total} ${label}`);
+  setText("count-game-coins", String(total));
+  setText("slide-game-coins", String(total));
+  document.querySelector("#count-game-coins-pill").setAttribute("aria-label", `${total} ${label}`);
+  document.querySelector("#slide-game-coins-pill").setAttribute("aria-label", `${total} ${label}`);
 }
 
 function awardStar(rewardKey) {
@@ -184,11 +259,35 @@ function awardStar(rewardKey) {
   return true;
 }
 
+function readLastCoinRewardLevel(game) {
+  const key = `railplay-${game}-last-coins-level`;
+  let lastLevel = Number.parseInt(localStorage.getItem(key) || "0", 10) || 0;
+  const legacyKeyPattern = new RegExp(`^railplay-${game}-coins-level-(\\d+)$`);
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const storedKey = localStorage.key(index);
+    const match = storedKey?.match(legacyKeyPattern);
+    if (match && localStorage.getItem(storedKey) === "true") {
+      lastLevel = Math.max(lastLevel, Number.parseInt(match[1], 10));
+    }
+  }
+  if (lastLevel > 0) localStorage.setItem(key, String(lastLevel));
+  return lastLevel;
+}
+
+function awardLevelCoins(game, level) {
+  if (level % 5 !== 0) return 0;
+  const lastLevel = readLastCoinRewardLevel(game);
+  if (level <= lastLevel) return 0;
+  localStorage.setItem(`railplay-${game}-last-coins-level`, String(level));
+  localStorage.setItem(coinsKey, String(readCoins() + 10));
+  updateCoinCount();
+  return 10;
+}
+
 function playFeedbackSound(effect) {
   if (!soundEnabled) return;
   const AudioContextType = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextType) return;
-
   try {
     audioContext ||= new AudioContextType();
     if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
@@ -212,18 +311,111 @@ function playFeedbackSound(effect) {
   }
 }
 
+function updateLevelBadges() {
+  const text = translations[currentLanguage || "en"];
+  setText("count-level-label", text.levelLabel.replace("{level}", String(countLevel)));
+  setText("slide-level-label", text.levelLabel.replace("{level}", String(slideLevel)));
+}
+
+function createCountLevel() {
+  const themeIndex = Math.floor((countLevel - 1) / 8) % countThemes.length;
+  countTheme = countThemes[themeIndex];
+  countTarget = 5 + ((countLevel - 1) % 8);
+  countDecoys = Math.min(2 + Math.floor((countLevel - 1) / 3), 10);
+  countItems = Array(countTarget).fill(countTheme.emoji);
+  for (let index = 0; index < countDecoys; index += 1) {
+    countItems.push(countTheme.distractors[index % countTheme.distractors.length]);
+  }
+  for (let index = countItems.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [countItems[index], countItems[swapIndex]] = [countItems[swapIndex], countItems[index]];
+  }
+  countRoundComplete = false;
+  countState = "idle";
+  countStarEarned = false;
+  countCoinsEarned = 0;
+  updateLevelBadges();
+  renderCountChallenge();
+}
+
+function renderCountChallenge() {
+  if (!countTheme) return;
+  const text = translations[currentLanguage || "en"];
+  setText("count-question", countTheme.question[currentLanguage || "en"]);
+  const fragment = document.createDocumentFragment();
+  countItems.forEach((item) => {
+    const fruit = document.createElement("span");
+    fruit.textContent = item;
+    fragment.append(fruit);
+  });
+  countRow.replaceChildren(fragment);
+  countRow.setAttribute("aria-label", text.fruitSummary
+    .replace("{count}", String(countTarget))
+    .replace("{name}", countTheme.name[currentLanguage || "en"])
+    .replace("{decoys}", String(countDecoys)));
+  const options = [Math.max(1, countTarget - 1), countTarget, countTarget + 1];
+  countButtons.forEach((button, index) => {
+    button.textContent = String(options[index]);
+    button.dataset.answer = String(options[index]);
+    button.disabled = countRoundComplete;
+  });
+  renderCountFeedback();
+}
+
 function renderCountFeedback() {
   const text = translations[currentLanguage || "en"];
-  const message = countState === "wrong" ? text.tryAgain : countState === "earned" ? text.earnedStar : countState === "replay" ? text.correctAgain : "";
+  let message = "";
+  if (countState === "wrong") {
+    message = text.tryAgain;
+  } else if (countState === "complete") {
+    const messages = [text.levelComplete.replace("{level}", String(countLevel))];
+    if (countStarEarned) messages.push(text.earnedStar);
+    if (countCoinsEarned) messages.push(text.coinsEarned.replace("{coins}", String(countCoinsEarned)));
+    if (!countStarEarned && !countCoinsEarned) messages.push(text.nextReady);
+    message = messages.join(" ");
+  }
   countFeedback.textContent = message;
-  countReplay.hidden = !countRoundComplete;
-  document.querySelectorAll(".answer-button").forEach((button) => {
+  countNext.hidden = !countRoundComplete;
+  countButtons.forEach((button) => {
     button.disabled = countRoundComplete;
   });
 }
 
+function finishCountLevel() {
+  if (countRoundComplete) return;
+  countRoundComplete = true;
+  countState = "complete";
+  countStarEarned = awardStar(countStarKey);
+  countCoinsEarned = awardLevelCoins("count", countLevel);
+  playFeedbackSound("correct");
+  renderCountFeedback();
+}
+
+function nextCountLevel() {
+  countLevel += 1;
+  localStorage.setItem(countLevelKey, String(countLevel));
+  createCountLevel();
+}
+
 function slideIsSolved() {
   return slideBoard.every((tile, index) => tile === (index === 8 ? 0 : index + 1));
+}
+
+function renderSlideFeedback() {
+  const text = translations[currentLanguage || "en"];
+  let message = "";
+  if (slideState === "invalid") {
+    message = text.slideInvalid;
+  } else if (slideState === "complete") {
+    const messages = [text.levelComplete.replace("{level}", String(slideLevel))];
+    if (slideStarEarned) messages.push(text.earnedStar);
+    if (slideCoinsEarned) messages.push(text.coinsEarned.replace("{coins}", String(slideCoinsEarned)));
+    if (!slideStarEarned && !slideCoinsEarned) messages.push(text.nextReady);
+    message = messages.join(" ");
+  }
+  const feedback = document.querySelector("#slide-feedback");
+  feedback.textContent = message;
+  feedback.classList.toggle("is-invalid", slideState === "invalid");
 }
 
 function renderSlideBoard() {
@@ -248,16 +440,16 @@ function renderSlideBoard() {
     slideBoardElement.append(button);
   });
   setText("slide-moves", `${text.slideMoves}: ${slideMoves}`);
-  const feedback = slideState === "earned" ? text.earnedStar : slideState === "solved" ? text.slideSolvedAgain : "";
-  setText("slide-feedback", feedback);
+  slideNext.hidden = !slideRoundComplete;
+  renderSlideFeedback();
 }
 
 function shuffleSlideBoard() {
   slideBoard = [1, 2, 3, 4, 5, 6, 7, 8, 0];
   let previousBlank = -1;
-  for (let step = 0; step < 48; step += 1) {
+  const shuffleSteps = Math.min(24 + (slideLevel - 1) * 2, 180);
+  for (let step = 0; step < shuffleSteps; step += 1) {
     const blank = slideBoard.indexOf(0);
-    const row = Math.floor(blank / 3);
     const column = blank % 3;
     const choices = [blank - 3, blank + 3, column > 0 ? blank - 1 : -1, column < 2 ? blank + 1 : -1]
       .filter((position) => position >= 0 && position < 9 && position !== previousBlank);
@@ -269,7 +461,18 @@ function shuffleSlideBoard() {
   slideMoves = 0;
   slideRoundComplete = false;
   slideState = "idle";
+  slideStarEarned = false;
+  slideCoinsEarned = 0;
   renderSlideBoard();
+}
+
+function createSlideLevel() {
+  slideRoundComplete = false;
+  slideState = "idle";
+  slideStarEarned = false;
+  slideCoinsEarned = 0;
+  updateLevelBadges();
+  shuffleSlideBoard();
 }
 
 function moveSlideTile(position) {
@@ -277,17 +480,30 @@ function moveSlideTile(position) {
   const blank = slideBoard.indexOf(0);
   const sameRow = Math.floor(position / 3) === Math.floor(blank / 3);
   const sameColumn = position % 3 === blank % 3;
-  if (!((sameRow && Math.abs(position - blank) === 1) || (sameColumn && Math.abs(position - blank) === 3))) return;
+  if (!((sameRow && Math.abs(position - blank) === 1) || (sameColumn && Math.abs(position - blank) === 3))) {
+    slideState = "invalid";
+    renderSlideFeedback();
+    return;
+  }
 
+  slideState = "idle";
   [slideBoard[position], slideBoard[blank]] = [slideBoard[blank], slideBoard[position]];
   slideMoves += 1;
   playFeedbackSound("move");
   if (slideIsSolved()) {
     slideRoundComplete = true;
-    slideState = awardStar(slideRewardKey) ? "earned" : "solved";
+    slideState = "complete";
+    slideStarEarned = awardStar(slideStarKey);
+    slideCoinsEarned = awardLevelCoins("slide", slideLevel);
     playFeedbackSound("correct");
   }
   renderSlideBoard();
+}
+
+function nextSlideLevel() {
+  slideLevel += 1;
+  localStorage.setItem(slideLevelKey, String(slideLevel));
+  createSlideLevel();
 }
 
 function applyLanguage(language) {
@@ -328,11 +544,10 @@ function applyLanguage(language) {
   setText("sample-heading", text.sampleTitle);
   setText("no-timer-label", text.noTimer);
   setText("challenge-kicker", text.challengeKicker);
-  setText("count-question", text.countQuestion);
   setText("count-hint", text.countHint);
   setText("answer-label", text.answerLabel);
-  setText("count-replay", text.replay);
-  document.querySelector("#fruit-row").setAttribute("aria-label", text.fruitLabel);
+  setText("count-next", text.nextLevel);
+  setText("coin-rule", text.coinRule);
   setText("slide-eyebrow", text.slideEyebrow);
   setText("slide-heading", text.slideHeading);
   setText("slide-mode-label", text.slideMode);
@@ -340,6 +555,7 @@ function applyLanguage(language) {
   setText("slide-title", text.slideTitle);
   setText("slide-instruction", text.slideInstruction);
   setText("slide-shuffle", text.slideNew);
+  setText("slide-next", text.nextLevel);
   setText("footer-copy", text.footer);
   setText("language-eyebrow", text.languageEyebrow);
   setText("language-title", text.languageTitle);
@@ -351,7 +567,9 @@ function applyLanguage(language) {
   document.querySelector('[data-jump="count-challenge"]').setAttribute("aria-label", text.kidsButton);
   updateSoundControl();
   updateStarCount();
-  renderCountFeedback();
+  updateCoinCount();
+  updateLevelBadges();
+  renderCountChallenge();
   renderSlideBoard();
 }
 
@@ -364,24 +582,28 @@ function updateSoundControl() {
   soundToggle.setAttribute("aria-pressed", String(soundEnabled));
 }
 
-function chooseAnswer(event) {
+function awardCountLevel() {
   if (countRoundComplete) return;
-  const answer = Number(event.currentTarget.dataset.answer);
-  if (answer !== 5) {
+  countRoundComplete = true;
+  countState = "complete";
+  countStarEarned = awardStar(countStarKey);
+  countCoinsEarned = awardLevelCoins("count", countLevel);
+  playFeedbackSound("correct");
+  renderCountFeedback();
+}
+
+function chooseCountAnswer(event) {
+  if (countRoundComplete) return;
+  const answerButton = event.currentTarget;
+  if (Number(answerButton.dataset.answer) !== countTarget) {
     countState = "wrong";
     playFeedbackSound("wrong");
     renderCountFeedback();
-    const answerButton = event.currentTarget;
     answerButton.classList.add("is-wrong");
     setTimeout(() => answerButton.classList.remove("is-wrong"), 450);
     return;
   }
-
-  countRoundComplete = true;
-  const earned = awardStar(countRewardKey);
-  countState = earned ? "earned" : "replay";
-  playFeedbackSound("correct");
-  renderCountFeedback();
+  awardCountLevel();
 }
 
 document.querySelectorAll(".language-option").forEach((button) => {
@@ -402,13 +624,10 @@ document.querySelectorAll("[data-jump]").forEach((button) => {
   button.addEventListener("click", () => document.getElementById(button.dataset.jump).scrollIntoView({ behavior: "smooth", block: "center" }));
 });
 
-document.querySelectorAll(".answer-button").forEach((button) => button.addEventListener("click", chooseAnswer));
-countReplay.addEventListener("click", () => {
-  countRoundComplete = false;
-  countState = "idle";
-  renderCountFeedback();
-});
+countButtons.forEach((button) => button.addEventListener("click", chooseCountAnswer));
+countNext.addEventListener("click", nextCountLevel);
 document.querySelector("#slide-shuffle").addEventListener("click", shuffleSlideBoard);
+slideNext.addEventListener("click", nextSlideLevel);
 
 if (currentLanguage === "en" || currentLanguage === "hi") {
   applyLanguage(currentLanguage);
@@ -416,7 +635,8 @@ if (currentLanguage === "en" || currentLanguage === "hi") {
   applyLanguage("en");
   languageDialog.showModal();
 }
-shuffleSlideBoard();
+createCountLevel();
+createSlideLevel();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
